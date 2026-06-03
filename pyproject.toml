@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-eval-mcp-server"
+version = "0.1.0"
+description = "Production AI agent quality evaluation tools as MCP server"
+authors = [{ name = "Mert Durukan", email = "mert@durukan.dev" }]
+license = "MIT"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "mcp==1.27.2",
+    "ragas>=0.2.10,<0.3",
+    "langchain-openai>=0.2.0",
+    "datasets>=2.19.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "pytest-mock", "ruff", "mypy", "respx"]
+
+[project.scripts]
+agent-eval-mcp = "agent_eval_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "B", "UP"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+packages = ["agent_eval_mcp"]
+
+[[tool.mypy.overrides]]
+module = [
+    "ragas.*",
+    "langchain_openai.*",
+    "langchain_core.*",
+    "datasets.*",
+    "mcp.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=agent_eval_mcp --cov-report=term-missing"
+pythonpath = ["src"]
